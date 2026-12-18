@@ -19,6 +19,14 @@ else()
     FetchContent_MakeAvailable(JUCE)
 endif()
 
+juce_add_binary_data(MNKitData
+    NAMESPACE MNKitBinary
+    HEADER_NAME MNKitBinary.h
+    SOURCES
+        MNKit/Fonts/BebasNeue-Regular.ttf
+        MNKit/Fonts/Inter-Regular.ttf
+        MNKit/Fonts/Inter-SemiBold.ttf)
+
 juce_add_plugin(MidiSuingue
     COMPANY_NAME "Meia Noite Producoes"
     COMPANY_WEBSITE "https://www.meianoiteproducoes.com"
@@ -46,8 +54,13 @@ target_compile_definitions(MidiSuingue PUBLIC
     JUCE_VST3_CAN_REPLACE_VST2=0
     JUCE_DISPLAY_SPLASH_SCREEN=0)
 
+if(MSVC)
+    target_compile_options(MidiSuingue PRIVATE /utf-8)
+endif()
+
 target_link_libraries(MidiSuingue
     PRIVATE
+        MNKitData
         juce::juce_audio_utils
     PUBLIC
         juce::juce_recommended_config_flags

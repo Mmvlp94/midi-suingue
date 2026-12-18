@@ -1,6 +1,7 @@
 #pragma once
 #include <JuceHeader.h>
 #include "PluginProcessor.h"
+#include "../MNKit/MNKit.h"
 
 class MidiSuingueEditor : public juce::AudioProcessorEditor,
                           private juce::Timer
@@ -13,24 +14,21 @@ public:
     void resized() override;
 
 private:
-    void timerCallback() override { repaint (gridArea); }
-    void setupKnob (juce::Slider& s, juce::Label& l, const juce::String& text);
-
-    using SliderAttachment = juce::AudioProcessorValueTreeState::SliderAttachment;
-    using ComboAttachment  = juce::AudioProcessorValueTreeState::ComboBoxAttachment;
+    void timerCallback() override;
+    void selectGenre (int g);
+    void drawGroove (juce::Graphics& g);
 
     MidiSuingueProcessor& processor;
-    juce::LookAndFeel_V4 lnf;
+    mn::LookAndFeel lnf;
 
-    juce::ComboBox genreBox;
-    juce::Label genreLabel;
+    juce::OwnedArray<juce::TextButton> genreButtons;
     juce::Slider intensity, accent, humanize;
-    juce::Label intensityLabel, accentLabel, humanizeLabel;
 
-    std::unique_ptr<ComboAttachment> genreAtt;
+    using SliderAttachment = juce::AudioProcessorValueTreeState::SliderAttachment;
     std::unique_ptr<SliderAttachment> intensityAtt, accentAtt, humanizeAtt;
 
-    juce::Rectangle<int> gridArea;
+    juce::Rectangle<int> grooveArea, capInt, capAcc, capHum;
+    int shownGenre = -1, shownStep = -2;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (MidiSuingueEditor)
 };
