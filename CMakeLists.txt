@@ -33,7 +33,7 @@ juce_add_plugin(MidiSuingue
     PLUGIN_MANUFACTURER_CODE Mnpd
     PLUGIN_CODE Msg1
     FORMATS VST3
-    PRODUCT_NAME "MIDI Suingue"
+    PRODUCT_NAME "Meia Noite MIDI Suingue"
     IS_SYNTH TRUE
     NEEDS_MIDI_INPUT TRUE
     NEEDS_MIDI_OUTPUT TRUE

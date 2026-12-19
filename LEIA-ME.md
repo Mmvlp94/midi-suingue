@@ -1,4 +1,4 @@
-# MIDI Suingue (VST3)
+# Meia Noite MIDI Suingue (VST3)
 
 Plugin MIDI da Meia Noite Produções que aplica o balanço (microtempo e acentos) de 8 gêneros brasileiros a qualquer MIDI quantizado em semicolcheias: Samba, Pagode, Bossa Nova, Funk Carioca, Brega Funk, Piseiro, Forró/Baião e Axé.
 
